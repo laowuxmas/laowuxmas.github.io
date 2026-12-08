@@ -91,6 +91,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .head{position:relative;z-index:3;text-align:center;width:min(100%,420px)}
 .to{display:flex;align-items:baseline;justify-content:center;gap:6px;font-size:20px}
 .to input{width:11em;max-width:60vw;border:0;border-bottom:2px dashed var(--ink);background:transparent;text-align:center;font-size:20px;padding:2px 4px;color:var(--ink);border-radius:0}
+.to img{width:36px;height:36px;border-radius:50%;object-fit:cover;align-self:center;border:2px solid var(--snow)}
 .to input::placeholder{color:#5d5a43;font-size:16px}
 .head .mc{font-size:clamp(44px,13vw,66px);line-height:1;margin:6px 0 0;transform:rotate(-3deg);filter:url(#crayon)}
 .head p{margin:6px 0 0;font-size:16px}
@@ -138,7 +139,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <section class="hero" id="top">
   <div class="snow" id="snow"></div>
   <div class="head">
-    <label class="to" for="who">致 <input id="who" maxlength="12" placeholder="點這裡寫上你的名字" autocomplete="nickname"></label>
+    <label class="to" for="who">致 <img id="ava" alt="" hidden><input id="who" maxlength="12" placeholder="點這裡寫上你的名字" autocomplete="nickname"></label>
     <h1 class="mc hand">Merry Christmas</h1>
     <p>誠摯邀請你，今年冬天來老吳商行圍爐</p>
   </div>
@@ -422,7 +423,7 @@ $("#share").addEventListener("click",async e=>{if(!canPick)return;e.preventDefau
 /* 讀 LINE 名字、檢查是否已是好友 */
 (async()=>{if(!LIFF_ID||!window.liff)return;try{await liff.init({liffId:LIFF_ID});
   canPick=liff.isApiAvailable("shareTargetPicker");
-  if(liff.isLoggedIn()){const p=await liff.getProfile();if(p&&p.displayName&&!who.value.trim()){who.value=p.displayName.slice(0,12)}
+  if(liff.isLoggedIn()){const p=await liff.getProfile();if(p&&p.displayName){who.value=p.displayName.slice(0,12)}if(p&&p.pictureUrl){const a=$("#ava");a.src=p.pictureUrl;a.hidden=false}
     try{const f=await liff.getFriendship();if(f&&f.friendFlag)document.querySelectorAll(".addf,.friend").forEach(el=>el.style.display="none")}catch(e){}}
 }catch(e){console.log("LIFF init failed",e)}})();
 $("#bopen").addEventListener("click",()=>show("group"));
